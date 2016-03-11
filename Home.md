@@ -22,6 +22,30 @@ The token can then be used to invoke further services, for example list availabl
 Also see the example programs provided.
 All requests must use Content-Type application/json and must accept a response in the same content type. 
 
+# User sign up and sign in
+
+## User sign in
+
+POST /users/sign_in
+
+### Parameters
+| Parameter  | Description |
+| ------------- | ------------- |
+| user[email]  | The user's email address  |
+| user[password]  | The user's password |
+
+## User sign in
+
+POST /users
+
+### Parameters
+| Parameter  | Description |
+| ------------- | ------------- |
+| user[email]  | The user's email address  |
+| user[password]  | The user's password |
+| user[password_confirmation]  | The user's password repeated |
+
+
 
 # Taxa
 
