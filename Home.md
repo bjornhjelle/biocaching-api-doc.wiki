@@ -13,11 +13,11 @@ If successful, the command will return something like this:
     {"id":1,"email":"bjorn@biocaching.com","created_at":"2016-02-16T12:36:44.000Z",
     "updated_at":"2016-02-17T13:22:08.320Z","authentication_token":"zCC868dPzS2Gp1y-UE1M"}
 
-The token can then be used to invoke further services, for example list available taxonomies: 
+The token can then be used to invoke further services, for example get a taxon: 
 
     curl  -H 'Content-Type: application/json' -H 'Accept: application/json' \
     -H 'X-User-Email: bjorn@biocaching.com' -H 'X-User-Token: zCC868dPzS2Gp1y-UE1M' \
-    -X GET "http://api.biocaching.com:82/api/taxonomies" 
+    -X GET "http://api.biocaching.com:82/taxa/475?fields=all" 
 
 Also see the example programs provided.
 All requests must use Content-Type application/json and must accept a response in the same content type. 
