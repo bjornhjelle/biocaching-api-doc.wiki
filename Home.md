@@ -123,7 +123,7 @@ Search, by name, for taxa in a specific taxonomy.
 | languages | Only return taxa that have common names in one of the specified languages (ISO 639-2), default is "eng" |
 | collection_id | only return taxa within a collection |
 
-When passing value "autocomplete" for the parameter fields, the service will return json formatted like this: 
+When passing value "autocomplete" for the 'fields' parameter, the service will return json formatted like this (the values are: common name, common name with search term highlighted, scientific name with search term highlighted, COL taxon id, URL of the taxon thumbnail): 
 
     [
       [
