@@ -118,7 +118,23 @@ Search, by name, for taxa in a specific taxonomy.
 | from  | Return a subset of the taxa, start at 'from', default = 0  |
 | size | Return 'size' number of taxa, default = 10  |
 | below_rank, below_rank_value | return only taxa below a certain rank in the taxonomy.|
-| fields | If omitted, only a subsets of the available fields are included in the response. Pass value "all" to have all available fields returned |
+| fields | If omitted, only a subsets of the available fields are included in the response. Pass value "all" to have all available fields returned, pass value "autocomplete" to return values on this form (with search term "iland"): 
+[
+  [
+    "niland",
+    "n<span class=\"highlight\">iland</span>",
+    "alopochen aegyptiaca",
+    60959,
+    "/system/taxon_pictures/pictures/000/000/125/thumb/7108163987_fc15821473_o.jpg?1459493680"
+  ],
+  [
+    "siland",
+    "s<span class=\"highlight\">iland</span>",
+    "mergus serrator",
+    61218,
+    "/system/taxon_pictures/pictures/000/000/230/thumb/5582216076_dd478bf06f_o.jpg?1459494081"
+  ]
+]|
 | region | Only return taxa that are found in a specific region. For now, only region "nor" is available |
 | languages | Only return taxa that have common names in one of the specified languages (ISO 639-2), default is "eng" |
 | collection_id | only return taxa within a collection |
