@@ -259,3 +259,72 @@ Returns the user's settings.
 
 The parameters must be supplied as the content of the HTTP PUT in a JSON hash with key "settings". 
 See example program for details (update_settings.rb)   
+
+# Terms of use
+
+Services to handle terms of use.
+
+## Show terms
+
+Returns the current version of the terms of use.
+
+  GET /terms
+ 
+Returns the terms for using the API and the Biocaching services. This service returns json on this format: 
+
+    {
+      "terms": [
+        "term nr 1",
+        "term nr 2",
+        "term nr 3"
+      ],
+      "updated_at": "2016-04-13 10:57:00"
+    }
+
+## Term status for the user
+
+Returns whether or not the user has accepted the current terms of use.
+
+  GET /terms/status
+ 
+This service returns json on this format if the user has accepted the terms: 
+
+    {
+      "status": "accepted"
+    }
+
+If the user has not accepted the terms, this is returned:
+
+    {
+      "status": "not accepted"
+    }
+
+
+## Show terms
+
+Returns the current version of the terms of use.
+
+  GET /terms
+ 
+Returns the terms for using the API and the Biocaching services. This service returns json on this format: 
+
+    {
+      "terms": [
+        "term nr 1",
+        "term nr 2",
+        "term nr 3"
+      ],
+      "updated_at": "2016-04-13 10:57:00"
+    }
+
+## Accept the terms (for the current user)
+
+Accepts the terms for the user that has logged in.
+
+  GET /terms/accept
+ 
+The service will return json to indicate that the terms was successfully accepted: 
+
+    {
+      "status": "accepted"
+    }
