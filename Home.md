@@ -157,7 +157,7 @@ Search for birds named something with "meis" in Norwegian bokmål or nynorsk, re
     GET /taxa/search?below_rank=class&below_rank_value=aves&size=10&term=meis&languages=nob,nno
 
 ### Collection-information in search results
-When fields is not "autocomplete" the taxa search service returns json on this format: 
+When fields is not "autocomplete" the taxa search service returns json on this format (size-parameter is set to 0 in the example): 
 
 <pre><code>
 {
@@ -231,6 +231,13 @@ When fields is not "autocomplete" the taxa search service returns json on this f
 }
 
 </code></pre>
+In the aggregation object, the ids refers to the ids of the children of the current collection. This can then be used to present after searching: 
+Pattedyr (1)
+Fugler (1)
+Fisk (5)
+
+(indicates number of hits in each child-collection).
+
 # Observations
 
 ## List Observations
