@@ -156,6 +156,81 @@ Search for birds named something with "meis" in Norwegian bokmål or nynorsk, re
 
     GET /taxa/search?below_rank=class&below_rank_value=aves&size=10&term=meis&languages=nob,nno
 
+### Collection-information in search results
+When fields is not "autocomplete" the taxa search service returns json on this format: 
+
+<pre><code>
+{
+  "total": 7,
+  "max_score": 0.0,
+  "number_of_hits": 0,
+  "hits": [
+
+  ],
+  "aggregations": {
+    "22": {
+      "doc_count": 1
+    },
+    "23": {
+      "doc_count": 5
+    },
+    "6": {
+      "doc_count": 1
+    }
+  },
+  "collection": {
+    "parent_id": 27,
+    "id": 24,
+    "names": [
+      {
+        "name": "Dyr",
+        "language_iso": "nob"
+      }
+    ],
+    "children": [
+      {
+        "id": 6,
+        "names": [
+          {
+            "name": "Pattedyr",
+            "language_iso": "nob"
+          }
+        ]
+      },
+      {
+        "id": 22,
+        "names": [
+          {
+            "name": "Fugler",
+            "language_iso": "nob"
+          }
+        ]
+      },
+      {
+        "id": 23,
+        "names": [
+          {
+            "name": "Fisk",
+            "language_iso": "nob"
+          }
+        ]
+      }
+    ],
+    "parents": [
+      {
+        "id": 27,
+        "names": [
+          {
+            "name": "Alle arter",
+            "language_iso": "nob"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+</code></pre>
 # Observations
 
 ## List Observations
