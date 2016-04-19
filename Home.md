@@ -254,6 +254,8 @@ Get a listing of observations
 | user_id  | Get observations that has been reported by a user. Without this, all observations are returned.  |
 | from  | Return a subset of the observations, start at 'from', default = 0  |
 | size | Return 'size' number of observations, default = 10  |
+| sort_field | Set sort field, default is "observed_at" |
+| sort_order | Set sort order to "asc" or "desc", default is "desc" |
 | latitude  | Latitude |
 | longitude  | Longitude |
 | distance  | Get observations from within distance from the location given by the latitude and longitude coordinates. See this for allowed formats: https://www.elastic.co/guide/en/elasticsearch/reference/1.4/common-options.html#distance-units  |
