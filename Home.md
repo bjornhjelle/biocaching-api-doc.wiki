@@ -256,10 +256,14 @@ Get a listing of observations
 | size | Return 'size' number of observations, default = 10  |
 | sort_field | Set sort field, default is "observed_at" |
 | sort_order | Set sort order to "asc" or "desc", default is "desc" |
+| taxon_id | Only return observations of a specific taxa |
 | latitude  | Latitude |
 | longitude  | Longitude |
 | distance  | Get observations from within distance from the location given by the latitude and longitude coordinates. See this for allowed formats: https://www.elastic.co/guide/en/elasticsearch/reference/1.4/common-options.html#distance-units  |
+| top_left | Top left corner of a bounding_box, specified as lon,lat (as in GeoJSON), e g: 14.34,65.3 |
+| bottom_right | Bottom right corner of a bounding_box, specified as lon,lat (as in GeoJSON), e g: 16.34,62.3 |
 
+Note: top_left and bottom_right will not be used if latitude, longitude and distance are specified. 
 
 ### Examples
 
@@ -400,6 +404,12 @@ Returns the terms for using the API and the Biocaching services. This service re
       ],
       "updated_at": "2016-04-13 10:57:00"
     }
+
+### Optional parameters
+
+| Parameter  | Description |
+| ------------- | ------------- |
+| language_iso  | Get the terms of use in a specific language. Default is "eng"  |
 
 ## Accept the terms (for the current user)
 
