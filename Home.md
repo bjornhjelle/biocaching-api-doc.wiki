@@ -290,6 +290,9 @@ Creates an observation with date/time, location, a taxon and a picture.
 | picture[headers] |  |
 | picture[original_filename] |  |
 | picture[tempfile] |  |
+| individual_count | the number of individuals observed | 
+| sex | sex of the observed indoviduals. Can be specified like: "2 females, 3 males", or just "females" if all are females | 
+| life_stage | life stage of the individuals. E g: "eggs", "juveniles", "2 adults, 1 juvenile" | 
 
 The parameters must be supplied as the content of the HTTP POST in a JSON hash with key "observation". 
 See example programs for details (create_observation.rb)   
