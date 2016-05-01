@@ -285,6 +285,7 @@ Creates an observation with date/time, location, a taxon and a picture.
 | observed_at | Date and time in ISO 8601 format, e g "2016-02-19 13:50:58 +0100" |
 | latitude | The latitude of the location |
 | longitude | The longitude of the location |
+| coordinate_uncertainty_in_meters | Coordinate uncertainty in meters |
 | comments | A free text comment |
 | picture[content_type] | Content type of the picture, e g "image/jpg" |
 | picture[headers] |  |
