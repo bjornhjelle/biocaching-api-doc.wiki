@@ -308,6 +308,36 @@ Updates an observation. The parameters are the same as the create service.
 
   DELETE /observations/<observation_id> 
 
+## Like an observation
+
+  POST /observations/<observation_id_>/like
+
+Adds a like for the logged on user to the observation.
+
+## Unlike an observation
+
+  POST /observations/<observation_id_>/unlike
+
+Removes a like for the logged on user from the observation.
+
+## Get an observation's likes
+
+  GET /observations/<observation_id_>/like
+
+Returns all the likes for an observation. If a user has a display name it is used, otherwise the users email is included instead: 
+
+    {
+      "likes": [
+        [
+          1,
+          "Bjørn"
+        ],
+        [
+          6,
+          "bjornhjelle@yahoo.com"
+        ]
+      ]
+    }
 
 # Collections
 
