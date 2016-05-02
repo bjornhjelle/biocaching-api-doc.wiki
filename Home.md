@@ -324,7 +324,7 @@ Removes a like for the logged on user from the observation.
 
   GET /observations/<observation_id_>/like
 
-Returns all the likes for an observation. If a user has a display name it is used, otherwise the users email is included instead: 
+Returns all the likes for an observation as JSON with a two-dimensional array. For each like, the users id and name is included. If a user has a display name it is used, otherwise the users email is included instead: 
 
     {
       "likes": [
