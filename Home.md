@@ -328,16 +328,23 @@ Returns all the likes for an observation as JSON with a two-dimensional array. F
 
     {
       "likes": [
-        [
-          1,
-          "Bjørn"
-        ],
-        [
-          6,
-          "bjornhjelle@yahoo.com"
-        ]
-      ]
+        {
+          "created_at": "2016-05-02T06:19:29.000Z",
+          "user": {
+            "id": 1,
+            "name": "Bjørn"
+          }
+        },
+        { 
+          "created_at": "2016-05-02T06:36:56.000Z",
+          "user": {
+            "id": 6,
+            "name": "bjornhjelle@yahoo.com"
+          }
+        }
+      ] 
     }
+
 
 # Collections
 
