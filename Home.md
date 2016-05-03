@@ -300,13 +300,13 @@ See example programs for details (create_observation.rb)
 
 ## Update an observation
 
-  PUT /observations/<observation_id_>
+  PUT /observations/<observation_id>/
   
 Updates an observation. The parameters are the same as the create service.
 
 ## Delete an observation
 
-  DELETE /observations/<observation_id> 
+  DELETE /observations/<observation_id>/
 
 ## Like an observation
 
