@@ -273,7 +273,7 @@ Get all observations with 20km from a location:
 
 ## Create an observation
 
-  POST /observations
+    POST /observations
   
 Creates an observation with date/time, location, a taxon and a picture. 
 
@@ -300,30 +300,32 @@ See example programs for details (create_observation.rb)
 
 ## Update an observation
 
-    PUT /observations/<observation_id>/
-    GET /taxa/<taxa_id>
+    PUT /observations/<observation_id>
   
 Updates an observation. The parameters are the same as the create service.
 
 ## Delete an observation
 
-  DELETE /observations/<observation_id>/
+    DELETE /observations/<observation_id>
 
 ## Like an observation
+Observations can be liked and unliked in two different ways: with methods on the observations-service, or with methods on the likes service (the more REST-full way):
 
-  POST /observations/<observation_id_>/like
+By using the observations service: 
+
+    POST /observations/<observation_id>/like
 
 Adds a like for the logged on user to the observation.
 
 ## Unlike an observation
 
-  POST /observations/<observation_id_>/unlike
+    POST /observations/<observation_id>/unlike
 
 Removes a like for the logged on user from the observation.
 
 ## Get an observation's likes
 
-  GET /observations/<observation_id_>/like
+    GET /observations/<observation_id>/likes
 
 Returns all the likes for an observation as JSON with a two-dimensional array. For each like, the users id and name is included. If a user has a display name it is used, otherwise the users email is included instead: 
 
@@ -345,6 +347,85 @@ Returns all the likes for an observation as JSON with a two-dimensional array. F
         }
       ] 
     }
+
+By using the likes service: 
+
+    POST /observations/<observation_id>/likes
+
+Adds a like for the logged on user to the observation.
+
+## Unlike an observation
+
+    DELETE /observations/<observation_id>/likes/<likes_id>
+
+Removes a like for the logged on user from the observation.
+
+
+
+## Comment on an observation
+Observations can be commented:
+
+    POST /observations/<observation_id>/comments
+
+### Parameters
+
+| Parameter  | Description |
+| ------------- | ------------- |
+| text  | The comment text |
+
+## Update a comment
+Observations can be updated by the user who created the comment, or by a user that has been granted the admin role:
+
+    PUT /observations/<observation_id>/comments/<comments_id>
+
+### Parameters
+
+| Parameter  | Description |
+| ------------- | ------------- |
+| text  | The comment text |
+
+
+## Remove a comment from an observation
+
+    DELETE /observations/<observation_id>/comments/<comment_id>
+
+Removes a comment from the observation.
+
+## Get an observation's comments
+
+    GET /observations/<observation_id>/comments
+
+Returns all the comments for an observation as JSON: 
+
+    {
+      "comments": [
+      {
+        "id": 6,
+        "text": "dette er en kommentar",
+        "created_at": "2016-05-02T09:28:07.000Z",
+        "updated_at": "2016-05-02T09:28:07.000Z",  
+        "user": {
+          "id": 1,
+          "name": "Bjørn"
+        }
+      },
+      {
+        "id": 9,
+        "text": "denne kommentaren er oppdatert",
+        "created_at": "2016-05-02T09:30:42.000Z",
+        "updated_at": "2016-05-03T07:26:20.000Z",
+        "user": {
+          "id": 1,
+          "name": "Bjørn"
+        },
+        "updated_by": {
+          "id": 1,
+          "name": "Bjørn"
+        }
+      }
+      ]
+    }
+
 
 
 # Collections
