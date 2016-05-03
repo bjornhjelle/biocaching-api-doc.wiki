@@ -300,7 +300,8 @@ See example programs for details (create_observation.rb)
 
 ## Update an observation
 
-  PUT /observations/<observation_id>/
+    PUT /observations/<observation_id>/
+    GET /taxa/<taxa_id>
   
 Updates an observation. The parameters are the same as the create service.
 
