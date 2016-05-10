@@ -287,10 +287,11 @@ Creates an observation with date/time, location, a taxon and a picture.
 | longitude | The longitude of the location |
 | coordinate_uncertainty_in_meters | Coordinate uncertainty in meters |
 | comments | A free text comment |
-| picture[content_type] | Content type of the picture, e g "image/jpg" |
-| picture[headers] |  |
-| picture[original_filename] |  |
-| picture[tempfile] |  |
+| picture_attributes[picture[content_type]] | Content type of the picture, e g "image/jpg" |
+| picture_attributes[picture[headers]] |  |
+| picture_attributes[picture[original_filename]] |  |
+| picture_attributes[picture[tempfile]] |  |
+| picture_attributes[primary] |  Set to "true" if this will be the observations 'primary' picture. Default is false.|
 | individual_count | the number of individuals observed | 
 | sex | sex of the observed indoviduals. Can be specified like: "2 females, 3 males", or just "females" if all are females | 
 | life_stage | life stage of the individuals. E g: "eggs", "juveniles", "2 adults, 1 juvenile" | 
