@@ -304,6 +304,25 @@ See example programs for details (create_observation.rb)
     PUT /observations/<observation_id>
   
 Updates an observation. The parameters are the same as the create service.
+### Parameters
+
+| Parameter | Description |
+| ------------- | ------------- |
+| taxon_id | The id of the taxon observed, as returned by the taxa-servies |
+| observed_at | Date and time in ISO 8601 format, e g "2016-02-19 13:50:58 +0100" |
+| latitude | The latitude of the location |
+| longitude | The longitude of the location |
+| coordinate_uncertainty_in_meters | Coordinate uncertainty in meters |
+| comments | A free text comment |
+| picture_attributes[picture[content_type]] | Content type of the picture, e g "image/jpg" |
+| picture_attributes[picture[headers]] |  |
+| picture_attributes[picture[tempfile]] |  |
+| picture_attributes[primary] |  Set to "true" if this will be the observations 'primary' picture. Default is false.|
+| individual_count | the number of individuals observed | 
+| sex | sex of the observed indoviduals. Can be specified like: "2 females, 3 males", or just "females" if all are females | 
+| life_stage | life stage of the individuals. E g: "eggs", "juveniles", "2 adults, 1 juvenile" | 
+
+
 
 ## Delete an observation
 
