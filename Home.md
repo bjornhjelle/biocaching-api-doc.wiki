@@ -431,9 +431,7 @@ Updates an observation. The parameters are the same as the create service.
     DELETE /observations/<observation_id>
 
 ## Like an observation
-Observations can be liked and unliked in two different ways: with methods on the observations-service, or with methods on the likes service (the more REST-full way):
-
-By using the observations service: 
+To add a like for the logged on user to an observation: 
 
     POST /observations/<observation_id>/like
 
@@ -449,7 +447,7 @@ Removes a like for the logged on user from the observation.
 
     GET /observations/<observation_id>/likes
 
-Returns all the likes for an observation as JSON with a two-dimensional array. For each like, the users id and name is included. If a user has a display name it is used, otherwise the users email is included instead: 
+Returns all the likes for an observation as JSON with a two-dimensional array. For each like, the user's id and name is included. If a user has a display name, it is used, otherwise the user's email is included instead: 
 
     {
       "likes": [
@@ -469,20 +467,6 @@ Returns all the likes for an observation as JSON with a two-dimensional array. F
         }
       ] 
     }
-
-By using the likes service: 
-
-    POST /observations/<observation_id>/likes
-
-Adds a like for the logged on user to the observation.
-
-## Unlike an observation
-
-    DELETE /observations/<observation_id>/likes/<likes_id>
-
-Removes a like for the logged on user from the observation.
-
-
 
 ## Comment on an observation
 Observations can be commented:
@@ -548,6 +532,55 @@ Returns all the comments for an observation as JSON:
       ]
     }
 
+## Observation pictures
+An observation can have one primary picture and several other pictures. When an observation is created with a picture, the picture is set to be the observations primary picture. When pictures are subsequently added, they are set to be not primary. A service (described below) is available to promote a picture to become the observation's primary picture. 
+
+## Add a picture to an observation
+
+    POST /observations/<observation_id>/pictures
+
+### Parameters
+
+| Parameter | Description |
+| ------------- | ------------- |
+| picture[content_type] | Content type of the picture, e g "image/jpg" |
+| picture[headers] |  |
+| picture[tempfile] |  |
+| primary |  Set to "true" if this should be the observations 'primary' picture. Default is false.|
+
+## Delete a picture from an observation
+
+    DELETE /observations/<observation_id>/pictures/<picture_id>
+
+### Parameters
+
+No parameters.
+
+## Promote a picture to be the observation's primary picture
+
+    PATCH /observations/<observation_id>/pictures/<picture_id>/primary
+
+If the observation already has a primary picture, that picture will be set to not-primary.
+
+### Parameters
+
+No parameters.
+
+## Like an observation's  picture
+
+    POST /observations/<observation_id>/pictures/<picture_id>/like
+
+### Parameters
+
+No parameters.
+
+## Unlike an observation's picture
+
+    POST /observations/<observation_id>/pictures/<picture_id>/unlike
+
+### Parameters
+
+No parameters.
 
 
 # Collections
