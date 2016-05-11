@@ -271,6 +271,108 @@ Get all observations with 20km from a location:
     
     GET /observations?all=true&latitude=61&longitude=12.4&distance=20km
 
+Observations are returned in JSON in this format (only one observation returned in this example):
+
+```
+{
+  "total": 1,
+  "max_score": null,
+  "number_of_hits": 1,
+  "hits": [
+    {
+      "_index": "observations",
+      "_type": "observation",
+      "_id": "32",
+      "_score": null,
+      "_source": {
+        "id": 32,
+        "observed_at": "2016-05-11T10:43:21.000Z",
+        "user_id": 1,
+        "comments": [
+
+        ],
+        "created_at": "2016-05-11T10:43:27.000Z",
+        "updated_at": "2016-05-11T10:43:27.000Z",
+        "what3words": "slyly.creatures.strumming",
+        "individual_count": 5,
+        "sex": "3 males, 2 females",
+        "life_stage": "4 adults, 1 juvenile",
+        "country": "Sweden",
+        "county": "Västerbotten",
+        "municipality": "Hattfjelldal",
+        "locality": "Stikkenjokk",
+        "geonames_id": "2674321",
+        "coordinate_uncertainty_in_meters": 30,
+        "location_id": "http://sws.geonames.org/2674321",
+        "location": {
+          "lat": "65.123",
+          "lon": "14.234"
+        },
+        "taxon": {
+          "id": 61057,
+          "scientific_name": "anser anser",
+          "all_common_names": {
+            "eng": [
+              "Greylag Goose"
+            ],
+            "nob": [
+              "grågås"
+            ],
+            "nno": [
+              "grågås"
+            ]
+          }
+        },
+        "likes": [
+          {
+            "id": 26,
+            "user_id": 1,
+            "user": {
+              "email": "bjorn@biocaching.com"
+            }
+          }
+        ],
+        "primary_picture": {
+          "id": 12,
+          "primary": true,
+          "urls": {
+            "medium": "/system/pictures/pictures/000/000/012/medium/greylag_2.jpg?1462964727",
+            "thumb": "/system/pictures/pictures/000/000/012/medium/greylag_2.jpg?1462964727",
+            "original": "/system/pictures/pictures/000/000/012/original/greylag_2.jpg?1462964727"
+          },
+          "likes": [
+            {
+              "id": 27,
+              "user_id": 1,
+              "user": {
+                "email": "bjorn@biocaching.com"
+              }
+            }
+          ]
+        },
+        "other_pictures": [
+          {
+            "id": 11,
+            "primary": false,
+            "urls": {
+              "medium": "/system/pictures/pictures/000/000/011/medium/greylag_goose.jpg?1462963403",
+              "thumb": "/system/pictures/pictures/000/000/011/medium/greylag_goose.jpg?1462963403",
+              "original": "/system/pictures/pictures/000/000/011/original/greylag_goose.jpg?1462963403"
+            },
+            "likes": [
+
+            ]
+          }
+        ]
+      },
+      "sort": [
+        1462963407000
+      ]
+    }
+  ]
+}
+```
+
 ## Create an observation
 
     POST /observations
