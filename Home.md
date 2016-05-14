@@ -389,7 +389,7 @@ Creates an observation with date/time, location, a taxon and a picture.
 | latitude | The latitude of the location |
 | longitude | The longitude of the location |
 | coordinate_uncertainty_in_meters | Coordinate uncertainty in meters |
-| comments | A free text comment |
+| comment | A free text comment |
 | picture_attributes[picture[content_type]] | Content type of the picture, e g "image/jpg" |
 | picture_attributes[picture[headers]] |  |
 | picture_attributes[picture[original_filename]] |  |
