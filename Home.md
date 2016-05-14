@@ -262,6 +262,7 @@ Get a listing of observations
 | distance  | Get observations from within distance from the location given by the latitude and longitude coordinates. See this for allowed formats: https://www.elastic.co/guide/en/elasticsearch/reference/1.4/common-options.html#distance-units  |
 | top_left | Top left corner of a bounding_box, specified as lon,lat (as in GeoJSON), e g: 14.34,65.3 |
 | bottom_right | Bottom right corner of a bounding_box, specified as lon,lat (as in GeoJSON), e g: 16.34,62.3 |
+| tag_list | A space separated list of tags |
 
 Note: top_left and bottom_right will not be used if latitude, longitude and distance are specified. 
 
@@ -397,6 +398,7 @@ Creates an observation with date/time, location, a taxon and a picture.
 | individual_count | the number of individuals observed | 
 | sex | sex of the observed indoviduals. Can be specified like: "2 females, 3 males", or just "females" if all are females | 
 | life_stage | life stage of the individuals. E g: "eggs", "juveniles", "2 adults, 1 juvenile" | 
+| tag_list | A space separated list of tags that will be added to the observation |
 
 The parameters must be supplied as the content of the HTTP POST in a JSON hash with key "observation". 
 See example programs for details (create_observation.rb)   
@@ -622,6 +624,7 @@ Returns the user's settings.
 | collection_id | A collection to use as a filter for taxa search |
 | languages | A comma seperated list of ISO 639-2 language codes, e g, "nob, nno, eng" |
 | region | A region to use as a filter for taxa search |
+| tag_list | A string with tags, separated with spaces |
 
 The parameters must be supplied as the content of the HTTP PUT in a JSON hash with key "settings". 
 See example program for details (update_settings.rb)   
