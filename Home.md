@@ -434,16 +434,15 @@ Updates an observation. The parameters are the same as the create service.
 
     DELETE /observations/<observation_id>
 
-## Set an observation' status to draft
-The user must own the observation to do this.
+## Set an observation's status to draft
+The user must own the observation to do this. Observations with status draft are only available to the user herself.
 
     POST /observations/<observation_id>/draft
 
-## Set an observation' status to public
-The user must own the observation to do this.
+## Set an observation's status to public
+The user must own the observation to do this. Observations with status public are visible to all users.
 
     POST /observations/<observation_id>/public
-
 
 ## Like an observation
 To add a like for the logged on user to an observation: 
