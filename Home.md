@@ -399,6 +399,7 @@ Creates an observation with date/time, location, a taxon and a picture.
 | sex | sex of the observed indoviduals. Can be specified like: "2 females, 3 males", or just "females" if all are females | 
 | life_stage | life stage of the individuals. E g: "eggs", "juveniles", "2 adults, 1 juvenile" | 
 | tag_list | A space separated list of tags that will be added to the observation |
+| is_public | set if the observation should be visible to other users, default is true |
 
 The parameters must be supplied as the content of the HTTP POST in a JSON hash with key "observation". 
 See example programs for details (create_observation.rb)   
@@ -425,12 +426,24 @@ Updates an observation. The parameters are the same as the create service.
 | individual_count | the number of individuals observed | 
 | sex | sex of the observed indoviduals. Can be specified like: "2 females, 3 males", or just "females" if all are females | 
 | life_stage | life stage of the individuals. E g: "eggs", "juveniles", "2 adults, 1 juvenile" | 
-
+| tag_list | A space separated list of tags that will be added to the observation |
+| is_public | set if the observation should be visible to other users, default is true |
 
 
 ## Delete an observation
 
     DELETE /observations/<observation_id>
+
+## Set an observation' status to draft
+The user must own the observation to do this.
+
+    POST /observations/<observation_id>/draft
+
+## Set an observation' status to public
+The user must own the observation to do this.
+
+    POST /observations/<observation_id>/public
+
 
 ## Like an observation
 To add a like for the logged on user to an observation: 
@@ -583,6 +596,47 @@ No parameters.
 ### Parameters
 
 No parameters.
+
+# Tags
+
+## Tags suggest
+The tags suggest service supports efficient search for used tags, so that you can present users with tags used by others:
+
+    GET /tags/suggest
+
+### Parameters
+
+| Parameter | Description |
+| ------------- | ------------- |
+| text | the text to use to search for tags |
+
+The service will return JSON on this format: 
+```
+{
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "failed": 0
+  },
+  "suggestions": [
+    {
+      "text": "b",
+      "offset": 0,
+      "length": 1,
+      "options": [
+        {
+          "text": "bioblitzmai2015",
+          "score": 4.0
+        },
+        {
+          "text": "bjorn",
+          "score": 1.0
+        }
+      ]
+    }
+  ]
+}
+```    
 
 
 # Collections
