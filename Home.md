@@ -262,7 +262,10 @@ Get a listing of observations
 | distance  | Get observations from within distance from the location given by the latitude and longitude coordinates. See this for allowed formats: https://www.elastic.co/guide/en/elasticsearch/reference/1.4/common-options.html#distance-units  |
 | top_left | Top left corner of a bounding_box, specified as lon,lat (as in GeoJSON), e g: 14.34,65.3 |
 | bottom_right | Bottom right corner of a bounding_box, specified as lon,lat (as in GeoJSON), e g: 16.34,62.3 |
-| tag_list | A space separated list of tags |
+| tag_list | A space separated list of tags. Only return observations with these tags |
+| draft_only | Only return observations that have status 'draft' |
+| public_only | Only return observations that have status 'public' |
+| verified_only | Only return observations that have been verified |
 
 Note: top_left and bottom_right will not be used if latitude, longitude and distance are specified. 
 
@@ -443,6 +446,11 @@ The user must own the observation to do this. Observations with status draft are
 The user must own the observation to do this. Observations with status public are visible to all users.
 
     POST /observations/<observation_id>/public
+
+## Verify an observation
+Verify that an observation specifies the correct species. For now only admin users can verify observations. This will add an element, "verified_by" to the observation that includes the user_id of the user who verified, and the exact time when it was done.
+
+    POST /observations/<observation_id>/verify
 
 ## Like an observation
 To add a like for the logged on user to an observation: 
