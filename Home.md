@@ -604,6 +604,85 @@ No parameters.
 
 No parameters.
 
+# Users
+
+## Users suggest
+The Users suggest service supports efficient search for users. Can be used to provide autocomplete functionality when searching for users.
+
+    GET /users/suggest
+
+### Parameters
+
+| Parameter | Description |
+| ------------- | ------------- |
+| text | the text to use to search for users |
+
+The service will returns JSON with the user's displayname (or email if displayname is not set) and id: 
+```
+[["bjornhjelle@yahoo.com", 4], ["Bjørn", 1]]
+```    
+
+## Search for users
+The search service searches for the user by searching the displayname, firstname, lastname and email of the user.
+
+    GET /users/search
+
+### Parameters
+
+| Parameter | Description |
+| ------------- | ------------- |
+| term | the text to use to search for users |
+
+The service will returns JSON in this format (with search term "bj"): 
+```
+[
+  {
+    "_index": "users",
+    "_type": "user",
+    "_id": "1",
+    "_score": 0.20952989,
+    "_source": {
+      "firstname": "Bjørn",
+      "displayname": "Bjørn",
+      "id": 1,
+      "email": "bjorn@biocaching.com",
+      "lastname": "Hjelle"
+    },
+    "highlight": {
+      "firstname": [
+        "<span class=\"highlight\">Bj</span>ørn"
+      ],
+      "displayname": [
+        "<span class=\"highlight\">Bj</span>ørn"
+      ],
+      "email": [
+        "<span class=\"highlight\">bj</span>orn@biocaching.com"
+      ]
+    }
+  },
+  {
+    "_index": "users",
+    "_type": "user",
+    "_id": "4",
+    "_score": 0.17371339,
+    "_source": {
+      "firstname": null,
+      "displayname": null,
+      "id": 4,
+      "email": "bjornhjelle@yahoo.com",
+      "lastname": null
+    },
+    "highlight": {
+      "email": [
+        "<span class=\"highlight\">bj</span>ornhjelle@yahoo.com"
+      ]
+    }
+  }
+]
+
+```    
+
+
 # Tags
 
 ## Tags suggest
@@ -617,32 +696,9 @@ The tags suggest service supports efficient search for used tags, so that you ca
 | ------------- | ------------- |
 | text | the text to use to search for tags |
 
-The service will return JSON on this format: 
+The service will return JSON on this format (an array of strings beginning with the search term): 
 ```
-{
-  "_shards": {
-    "total": 1,
-    "successful": 1,
-    "failed": 0
-  },
-  "suggestions": [
-    {
-      "text": "b",
-      "offset": 0,
-      "length": 1,
-      "options": [
-        {
-          "text": "bioblitzmai2015",
-          "score": 4.0
-        },
-        {
-          "text": "bjorn",
-          "score": 1.0
-        }
-      ]
-    }
-  ]
-}
+["bioblitzmai2015", "bjorn"]
 ```    
 
 
