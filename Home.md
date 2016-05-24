@@ -607,6 +607,31 @@ No parameters.
 
 # Users
 
+## Show a user
+Show information for a user. 
+
+    GET /users/<id>
+
+Returns JSON on this format: 
+```
+{
+  "user": {
+    "id": 1,
+    "email": "bjorn@biocaching.com",
+    "firstname": "Bjørn",
+    "lastname": "Hjelle",
+    "displayname": "Bjørn"
+  },
+  "followers": 0,
+  "following": 0,
+  "pictures": {
+    "thumb": "/system/pictures/pictures/000/000/095/thumb/greylag_goose.jpg?1464088410",
+    "medium": "/system/pictures/pictures/000/000/095/medium/greylag_goose.jpg?1464088410",
+    "original": "/system/pictures/pictures/000/000/095/original/greylag_goose.jpg?1464088410"
+  }
+}
+```
+
 ## Users suggest
 The Users suggest service supports efficient search for users. Can be used to provide autocomplete functionality when searching for users.
 
@@ -686,17 +711,17 @@ The service will returns JSON in this format (with search term "bj"):
 ## Follow a user
 Use this service to follow another user. <id> is the id of the user that the logged in user will follow:
 
-  POST /users/<id>/follow
+    POST /users/<id>/follow
 
 ## Unfollow a user
 Use this service to stop following a user. <id> is the id of the user that the logged in user will stop follow:
 
-  POST /users/<id>/unfollow
+    POST /users/<id>/unfollow
 
 ## Following
 Use this service to list the users that a user is following:
 
-  GET /users/<id>/following
+    GET /users/<id>/following
 
 Will return a JSON-array (with only one element in this example) :
 ```
@@ -713,8 +738,8 @@ Will return a JSON-array (with only one element in this example) :
 
 ## Followers
 Use this service to list the users that follows a user:
-
-  GET /users/<id>/followers
+ 
+    GET /users/<id>/followers
 
 Will return a JSON-array (with only one element in this example):
 ```
