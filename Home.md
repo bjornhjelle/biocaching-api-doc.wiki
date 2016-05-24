@@ -266,6 +266,7 @@ Get a listing of observations
 | draft_only | Only return observations that have status 'draft' |
 | public_only | Only return observations that have status 'public' |
 | verified_only | Only return observations that have been verified |
+| following_only | Only return observations created by users the logged in user follows (and his own) |
 
 Note: top_left and bottom_right will not be used if latitude, longitude and distance are specified. 
 
@@ -681,6 +682,52 @@ The service will returns JSON in this format (with search term "bj"):
 ]
 
 ```    
+
+## Follow a user
+Use this service to follow another user. <id> is the id of the user that the logged in user will follow:
+
+  POST /users/<id>/follow
+
+## Unfollow a user
+Use this service to stop following a user. <id> is the id of the user that the logged in user will stop follow:
+
+  POST /users/<id>/unfollow
+
+## Following
+Use this service to list the users that a user is following:
+
+  GET /users/<id>/following
+
+Will return a JSON-array (with only one element in this example) :
+```
+[
+  {
+    "id": 4,
+    "email": "bjornhjelle@yahoo.com",
+    "firstname": null,
+    "lastname": null,
+    "displayname": null
+  }
+]
+```
+
+## Followers
+Use this service to list the users that follows a user:
+
+  GET /users/<id>/followers
+
+Will return a JSON-array (with only one element in this example):
+```
+[
+  {
+    "id": 1,
+    "email": "bjorn@biocaching.com",
+    "firstname": "Bjørn",
+    "lastname": "Hjelle",
+    "displayname": "Bjørn"
+  }
+]
+```
 
 
 # Tags
