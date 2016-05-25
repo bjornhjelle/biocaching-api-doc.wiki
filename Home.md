@@ -605,6 +605,18 @@ No parameters.
 
 No parameters.
 
+## Calculate the total points for a user
+This service calculates the total points for the logged in user, or for another user if user_id is passed as a parameter. Note that also the Show user-service returns a user's points.
+
+    GET /observations/points
+
+### Optional Parameters
+
+| Parameter | Description |
+| ------------- | ------------- |
+| user_id | The id of the user to calculate points for |
+
+
 # Users
 
 ## Show a user
@@ -622,6 +634,7 @@ Returns JSON on this format:
     "lastname": "Hjelle",
     "displayname": "Bjørn"
   },
+  "points": 5.0,
   "followers": 0,
   "following": 0,
   "pictures": {
