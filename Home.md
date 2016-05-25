@@ -606,7 +606,7 @@ No parameters.
 No parameters.
 
 ## Calculate the total points for a user
-This service calculates the total points for the logged in user, or for another user if user_id is passed as a parameter. Note that also the Show user-service returns a user's points.
+This service calculates the total points for the logged in user, or for another user if user_id is passed as a parameter. Note that also the Show user-service returns a user's points. Only public observations are awarded with points, and characteristics like having identified the species, having added a picture, likes, etc. count in the calculation of points.
 
     GET /observations/points
 
