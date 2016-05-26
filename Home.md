@@ -247,8 +247,176 @@ Search for taxa
 
     GET /taxa/search?term=<search_term>
 
-Search, by name, for taxa in a specific taxonomy.
+Search, by name, for taxa in a specific taxonomy. Taxa is returned in JSON in this format (only one hit in this example): 
 
+```
+{
+  "total": 1,
+  "max_score": 0.8272788,
+  "number_of_hits": 1,
+  "hits": [
+    {
+      "_index": "taxa",
+      "_type": "taxon",
+      "_id": "2248",
+      "_score": 0.8272788,
+      "_source": {
+        "names": {
+          "nob": [
+            "røyskatt"
+          ]
+        },
+        "parent_id": 2238,
+        "primary_picture": {
+          "urls": {
+            "original": "/system/taxon_pictures/pictures/000/000/753/original/0047.jpeg?1464254876",
+            "thumb": "/system/taxon_pictures/pictures/000/000/753/thumb/0047.jpeg?1464254876",
+            "medium": "/system/taxon_pictures/pictures/000/000/753/medium/0047.jpeg?1464254876"
+          },
+          "credits": [
+            {
+              "full_name": "Gerald and Buff Corsi",
+              "role": "photographer",
+              "homepage": "http://calphotos.berkeley.edu/cgi/photographer_query?where-name_full=Gerald+and+Buff+Corsi&one=T"
+            },
+            {
+              "full_name": "CalPhotos",
+              "role": "provider",
+              "homepage": "http://calphotos.berkeley.edu/"
+            }
+          ],
+          "picture_id": 753,
+          "rights_holder": "2008 California Academy of Sciences",
+          "title": null,
+          "source_url": "http://calphotos.berkeley.edu/cgi/img_query?seq_num=264425&one=T",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "primary": true
+        },
+        "other_pictures": [
+          {
+            "urls": {
+              "original": "/system/taxon_pictures/pictures/000/000/754/original/Mustela_erminea.jpg?1464254878",
+              "thumb": "/system/taxon_pictures/pictures/000/000/754/thumb/Mustela_erminea.jpg?1464254878",
+              "medium": "/system/taxon_pictures/pictures/000/000/754/medium/Mustela_erminea.jpg?1464254878"
+            },
+            "credits": [
+              {
+                "full_name": "Steve Hillebrand, USFWS",
+                "role": "photographer",
+                "homepage": ""
+              },
+              {
+                "full_name": "Wikimedia Commons",
+                "role": "provider",
+                "homepage": "http://commons.wikimedia.org/"
+              }
+            ],
+            "picture_id": 754,
+            "rights_holder": null,
+            "title": "File:Mustela erminea.jpg",
+            "source_url": "http://commons.wikimedia.org/wiki/File:Mustela_erminea.jpg",
+            "license_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+            "primary": false
+          },
+          {
+            "urls": {
+              "original": "/system/taxon_pictures/pictures/000/000/755/original/4894.jpeg?1464254882",
+              "thumb": "/system/taxon_pictures/pictures/000/000/755/thumb/4894.jpeg?1464254882",
+              "medium": "/system/taxon_pictures/pictures/000/000/755/medium/4894.jpeg?1464254882"
+            },
+            "credits": [
+              {
+                "full_name": "Gerald and Buff Corsi",
+                "role": "photographer",
+                "homepage": "http://calphotos.berkeley.edu/cgi/photographer_query?where-name_full=Gerald+and+Buff+Corsi&one=T"
+              },
+              {
+                "full_name": "CalPhotos",
+                "role": "provider",
+                "homepage": "http://calphotos.berkeley.edu/"
+              }
+            ],
+            "picture_id": 755,
+            "rights_holder": "2007 California Academy of Sciences",
+            "title": null,
+            "source_url": "http://calphotos.berkeley.edu/cgi/img_query?seq_num=71233&one=T",
+            "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+            "primary": false
+          }
+        ],
+        "rank": "species",
+        "scientific_name": "mustela erminea",
+        "source": {
+          "source_database": {
+            "name": "ITIS Global: The Integrated Taxonomic Information System",
+            "authors_and_editors": "Orrell T. (custodian)",
+            "id": 2,
+            "uri": "http://www.itis.gov;\nhttp://www.cbif.gc.ca/acp/eng/itis/search (Canada)",
+            "uri_scheme": "http"
+          },
+          "taxonomy": "Species 2000 & ITIS Catalogue of Life: 2013 Annual Checklist"
+        },
+        "id": 2248
+      },
+      "highlight": {
+        "scientific_name": [
+          "mustela <span class=\"highlight\">ermine</span>a"
+        ]
+      }
+    }
+  ],
+  "aggregations": {
+    "24": {
+      "doc_count": 1
+    },
+    "25": {
+      "doc_count": 0
+    },
+    "26": {
+      "doc_count": 0
+    }
+  },
+  "collection": {
+    "parent_id": null,
+    "id": 27,
+    "names": [
+      {
+        "name": "Alle arter",
+        "language_iso": "nob"
+      }
+    ],
+    "children": [
+      {
+        "id": 24,
+        "names": [
+          {
+            "name": "Dyr",
+            "language_iso": "nob"
+          }
+        ]
+      },
+      {
+        "id": 25,
+        "names": [
+          {
+            "name": "Planter",
+            "language_iso": "nob"
+          }
+        ]
+      },
+      {
+        "id": 26,
+        "names": [
+          {
+            "name": "Sopp",
+            "language_iso": "nob"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
 
 ### Parameters
 
