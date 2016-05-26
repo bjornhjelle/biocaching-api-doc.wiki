@@ -89,7 +89,152 @@ Get all taxa in the chordata phylum:
 
     GET /taxa/<taxa_id>
 
-Retrieves one specific taxa.
+Retrieves one specific taxa as JSON on this format: 
+
+```
+{
+  "total": 1,
+  "max_score": 1.0,
+  "number_of_hits": 1,
+  "hits": [
+    {
+      "_index": "taxa",
+      "_type": "taxon",
+      "_id": "2248",
+      "_score": 1.0,
+      "_source": {
+        "other_pictures": [
+          {
+            "urls": {
+              "original": "/system/taxon_pictures/pictures/000/000/754/original/Mustela_erminea.jpg?1464254878",
+              "thumb": "/system/taxon_pictures/pictures/000/000/754/thumb/Mustela_erminea.jpg?1464254878",
+              "medium": "/system/taxon_pictures/pictures/000/000/754/medium/Mustela_erminea.jpg?1464254878"
+            },
+            "credits": [
+              {
+                "full_name": "Steve Hillebrand, USFWS",
+                "role": "photographer",
+                "homepage": ""
+              },
+              {
+                "full_name": "Wikimedia Commons",
+                "role": "provider",
+                "homepage": "http://commons.wikimedia.org/"
+              }
+            ],
+            "picture_id": 754,
+            "rights_holder": null,
+            "title": "File:Mustela erminea.jpg",
+            "source_url": "http://commons.wikimedia.org/wiki/File:Mustela_erminea.jpg",
+            "license_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+            "primary": false
+          },
+          {
+            "urls": {
+              "original": "/system/taxon_pictures/pictures/000/000/755/original/4894.jpeg?1464254882",
+              "thumb": "/system/taxon_pictures/pictures/000/000/755/thumb/4894.jpeg?1464254882",
+              "medium": "/system/taxon_pictures/pictures/000/000/755/medium/4894.jpeg?1464254882"
+            },
+            "credits": [
+              {
+                "full_name": "Gerald and Buff Corsi",
+                "role": "photographer",
+                "homepage": "http://calphotos.berkeley.edu/cgi/photographer_query?where-name_full=Gerald+and+Buff+Corsi&one=T"
+              },
+              {
+                "full_name": "CalPhotos",
+                "role": "provider",
+                "homepage": "http://calphotos.berkeley.edu/"
+              }
+            ],
+            "picture_id": 755,
+            "rights_holder": "2007 California Academy of Sciences",
+            "title": null,
+            "source_url": "http://calphotos.berkeley.edu/cgi/img_query?seq_num=71233&one=T",
+            "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+            "primary": false
+          }
+        ],
+        "taxonomy_ranks": {
+          "phylum": "chordata",
+          "genus": "mustela",
+          "species": "erminea",
+          "family": "mustelidae",
+          "kingdom": "animalia",
+          "class": "mammalia",
+          "order": "carnivora"
+        },
+        "scientific_name": "mustela erminea",
+        "source": {
+          "source_database": {
+            "name": "ITIS Global: The Integrated Taxonomic Information System",
+            "authors_and_editors": "Orrell T. (custodian)",
+            "id": 2,
+            "uri": "http://www.itis.gov;\nhttp://www.cbif.gc.ca/acp/eng/itis/search (Canada)",
+            "uri_scheme": "http"
+          },
+          "taxonomy": "Species 2000 & ITIS Catalogue of Life: 2013 Annual Checklist"
+        },
+        "taxonomy_credit": "Species 2000 & ITIS Catalogue of Life: 2013 Annual Checklist",
+        "eol_page_link": "http://eol.org/328587?action=overview&controller=taxa",
+        "names": {
+          "nob": [
+            "røyskatt"
+          ],
+          "fra": [
+            "hermine"
+          ],
+          "nno": [
+            "røyskatt"
+          ],
+          "eng": [
+            "Ermine"
+          ]
+        },
+        "parent_id": 2238,
+        "in_regions": [
+          "nor"
+        ],
+        "primary_picture": {
+          "urls": {
+            "original": "/system/taxon_pictures/pictures/000/000/753/original/0047.jpeg?1464254876",
+            "thumb": "/system/taxon_pictures/pictures/000/000/753/thumb/0047.jpeg?1464254876",
+            "medium": "/system/taxon_pictures/pictures/000/000/753/medium/0047.jpeg?1464254876"
+          },
+          "credits": [
+            {
+              "full_name": "Gerald and Buff Corsi",
+              "role": "photographer",
+              "homepage": "http://calphotos.berkeley.edu/cgi/photographer_query?where-name_full=Gerald+and+Buff+Corsi&one=T"
+            },
+            {
+              "full_name": "CalPhotos",
+              "role": "provider",
+              "homepage": "http://calphotos.berkeley.edu/"
+            }
+          ],
+          "picture_id": 753,
+          "rights_holder": "2008 California Academy of Sciences",
+          "title": null,
+          "source_url": "http://calphotos.berkeley.edu/cgi/img_query?seq_num=264425&one=T",
+          "license_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+          "primary": true
+        },
+        "col_taxon_id": 21936091,
+        "rank": "species",
+        "id": 2248,
+        "languages_iso": [
+          "eng",
+          "fra",
+          "nob",
+          "nno"
+        ],
+        "slug": "animalia-chordata-mammalia-carnivora-mustelidae-mustela-erminea"
+      }
+    }
+  ]
+}
+```
 
 ### Optional parameters
 
