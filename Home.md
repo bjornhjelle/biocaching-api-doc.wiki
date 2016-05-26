@@ -929,6 +929,18 @@ This service calculates the total points for the logged in user, or for another 
 | ------------- | ------------- |
 | user_id | The id of the user to calculate points for |
 
+## Calculate a scoreboard
+This service calculates the total points for a number of users and returns a list ordered by the score.
+
+    GET /observations/scoreboard
+
+### Optional Parameters
+
+| Parameter | Description |
+| ------------- | ------------- |
+| count | The numnber of users to produce a scoreboard for. Default is 10 |
+
+
 
 # Users
 
