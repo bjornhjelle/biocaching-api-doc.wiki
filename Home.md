@@ -938,9 +938,38 @@ This service calculates the total points for a number of users and returns a lis
 
 | Parameter | Description |
 | ------------- | ------------- |
-| count | The numnber of users to produce a scoreboard for. Default is 10 |
+| count | The number of users to produce a scoreboard for. Default is 10 |
 
-
+Returns JSON on this format (with count = 3): 
+```
+{"points"=>
+  {"group_by_user"=>
+    {"doc_count_error_upper_bound"=>-1,
+     "sum_other_doc_count"=>3,
+     "buckets"=>
+      [{"key"=>"798962258", "doc_count"=>2, "sum_points"=>{"value"=>8.0}},
+       {"key"=>"293267324", "doc_count"=>4, "sum_points"=>{"value"=>6.0}},
+       {"key"=>"987556848", "doc_count"=>5, "sum_points"=>{"value"=>5.0}}]}},
+ "users"=>
+  [{"293267324"=>
+     {"id"=>"293267324",
+      "email"=>"bjorn.hjelle@gmail.com",
+      "displayname"=>"bjorn",
+      "points"=>"6.0",
+      "game_title"=>"ladybird"}},
+   {"798962258"=>
+     {"id"=>"798962258",
+      "email"=>"test7@yahoo.com",
+      "displayname"=>nil,
+      "points"=>"8.0",
+      "game_title"=>"ladybird"}},
+   {"987556848"=>
+     {"id"=>"987556848",
+      "email"=>"bjornhjelle@yahoo.com",
+      "displayname"=>"bhjelle",
+      "points"=>"5.0",
+      "game_title"=>"ladybird"}}]}
+```
 
 # Users
 
