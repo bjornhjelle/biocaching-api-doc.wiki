@@ -951,24 +951,30 @@ Returns JSON on this format (with count = 3):
        {"key"=>"293267324", "doc_count"=>4, "sum_points"=>{"value"=>6.0}},
        {"key"=>"987556848", "doc_count"=>5, "sum_points"=>{"value"=>5.0}}]}},
  "users"=>
-  [{"293267324"=>
-     {"id"=>"293267324",
-      "email"=>"bjorn.hjelle@gmail.com",
-      "displayname"=>"bjorn",
-      "points"=>"6.0",
-      "game_title"=>"ladybird"}},
-   {"798962258"=>
-     {"id"=>"798962258",
-      "email"=>"test7@yahoo.com",
-      "displayname"=>nil,
-      "points"=>"8.0",
-      "game_title"=>"ladybird"}},
-   {"987556848"=>
-     {"id"=>"987556848",
-      "email"=>"bjornhjelle@yahoo.com",
-      "displayname"=>"bhjelle",
-      "points"=>"5.0",
-      "game_title"=>"ladybird"}}]}
+  {"293267324"=>
+    {"id"=>"293267324",
+     "email"=>"bjorn.hjelle@gmail.com",
+     "firstname"=>"Bjørn",
+     "lastname"=>"Hjelle",
+     "displayname"=>"bjorn",
+     "points"=>"6.0",
+     "game_title"=>"ladybird"},
+   "798962258"=>
+    {"id"=>"798962258",
+     "email"=>"test7@yahoo.com",
+     "firstname"=>nil,
+     "lastname"=>nil,
+     "displayname"=>nil,
+     "points"=>"8.0",
+     "game_title"=>"ladybird"},
+   "987556848"=>
+    {"id"=>"987556848",
+     "email"=>"bjornhjelle@yahoo.com",
+     "firstname"=>nil,
+     "lastname"=>nil,
+     "displayname"=>"bhjelle",
+     "points"=>"5.0",
+     "game_title"=>"ladybird"}}}
 ```
 
 # Users
