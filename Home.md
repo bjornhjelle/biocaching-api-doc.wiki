@@ -589,7 +589,7 @@ Get all observations with 20km from a location:
     
     GET /observations?all=true&latitude=61&longitude=12.4&distance=20km
 
-Observations are returned in JSON in this format (only one observation returned in this example):
+Observations are returned in JSON in the format (only one observation returned in this example). Note the last item, "users", which can be used to look up information about the users mentioned by user_id in the observations returned.
 
 ```
 {
@@ -687,7 +687,11 @@ Observations are returned in JSON in this format (only one observation returned 
         1462963407000
       ]
     }
-  ]
+  ],
+"users":
+ {"1": 
+   {"id": "1", "email": "bjorn@biocaching.com", "firstname": "Bjørn", "lastname": "Hjelle", "displayname": "Bjørn"}
+ }
 }
 ```
 
