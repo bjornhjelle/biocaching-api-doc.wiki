@@ -580,6 +580,8 @@ Get a listing of observations
 | public_only | Only return observations that have status 'public' |
 | verified_only | Only return observations that have been verified |
 | following_only | Only return observations created by users the logged in user follows (and his own) |
+| from_time | Only return observations with observed_at after this time. Format is ISO8601, e g "2014-07-22T23:49:40.000Z". If the parameter is not properly formatted, the parameter will be ignored |
+| to_time | Only return observations with observed_at before this time. Format is ISO8601, e g "2014-07-22T23:49:40.000Z". If the parameter is not properly formatted, the parameter will be ignored |
 
 Note: top_left and bottom_right will not be used if latitude, longitude and distance are specified. 
 
