@@ -34,7 +34,7 @@ POST /users/sign_in
 | user[email]  | The user's email address  |
 | user[password]  | The user's password |
 
-## User sign in
+## User sign up (Should not use this one yet)
 
 POST /users
 
