@@ -1133,6 +1133,19 @@ Will return a JSON-array (with only one element in this example):
 ]
 ```
 
+## Change the user's profile picture
+Use this service to add a profile picture to the logged in user.
+
+    POST /user/picture
+
+### Parameters
+
+| Parameter | Description |
+| ------------- | ------------- |
+| picture[content_type] | Content type of the picture, e g "image/jpg" |
+| picture[headers] |  |
+| picture[tempfile] |  |
+| primary |  Set to "true" if this should be the 'primary' picture. Default is false. Users for now have only one picture so this parameter has no effect.|
 
 # Tags
 
