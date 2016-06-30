@@ -1264,7 +1264,7 @@ Returns the terms for using the API and the Biocaching services. This service re
 
 Accepts the terms for the user that has logged in.
 
-  GET /terms/accept
+  POST /terms/accept
  
 The service will return json to indicate that the terms was successfully accepted: 
 
