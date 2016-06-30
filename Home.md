@@ -589,7 +589,7 @@ Note: top_left and bottom_right will not be used if latitude, longitude and dist
 
 Get all observations with 20km from a location:
     
-    GET /observations?all=true&latitude=61&longitude=12.4&distance=20km
+    GET /observations?latitude=61&longitude=12.4&distance=20km
 
 Observations are returned in JSON in the format (only one observation returned in this example). Note the last item, "users", which can be used to look up information about the users mentioned by user_id in the observations returned.
 
