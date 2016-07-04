@@ -1210,6 +1210,77 @@ Returns the user's settings.
 The parameters must be supplied as the content of the HTTP PUT in a JSON hash with key "settings". 
 See example program for details (update_settings.rb)   
 
+# Languages
+
+Services to get names and slugs (unique codes) of languages.
+
+## List languages 
+
+  GET /languages
+ 
+Returns the languages that are in use in Biocaching, as JSON in this format: 
+```
+[
+  {
+    "id": 1,
+    "slug": "eng",
+    "name": "Engelsk"
+  },
+  {
+    "id": 4,
+    "slug": "nob",
+    "name": "Norsk bokmål"
+  },
+  {
+    "id": 11,
+    "slug": "non",
+    "name": "Norsk nynorsk"
+  },
+  {
+    "id": 10,
+    "slug": "ces",
+    "name": "Tsjekkisk"
+  }
+]
+
+```    
+### Optional parameters
+
+| Parameter  | Description |
+| ------------- | ------------- |
+| language_iso  | Get the names of the languages in a specific language. Default is "eng"  |
+
+# Regions
+
+Services to get names and slugs (unique codes) of regions.
+
+## List regions 
+
+  GET /regions
+ 
+Returns the regions that are in use in Biocaching, as JSON in this format: 
+```
+[
+  {
+    "id": 1,
+    "slug": "nor",
+    "name": "Norge"
+  },
+  {
+    "id": 2,
+    "slug": "ces",
+    "name": "Tsjekkia"
+  }
+]
+```    
+
+
+### Optional parameters
+
+| Parameter  | Description |
+| ------------- | ------------- |
+| language_iso  | Get the names of the regions in a specific language. Default is "eng"  |
+
 # Terms of use
 
 Services to handle terms of use.
