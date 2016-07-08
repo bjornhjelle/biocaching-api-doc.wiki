@@ -722,6 +722,7 @@ Creates an observation with date/time, location, a taxon and a picture.
 | sex | sex of the observed indoviduals. Can be specified like: "2 females, 3 males", or just "females" if all are females | 
 | life_stage | life stage of the individuals. E g: "eggs", "juveniles", "2 adults, 1 juvenile" | 
 | tag_list | A space separated list of tags that will be added to the observation |
+| add_tags_from_setting | Set to "false" if you do not want the tags from the user's settings added automatically |
 | is_public | set if the observation should be visible to other users, default is true |
 
 The parameters must be supplied as the content of the HTTP POST in a JSON hash with key "observation". 
