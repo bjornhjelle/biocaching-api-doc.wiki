@@ -103,6 +103,8 @@ Retrieves one specific taxa as JSON on this format:
       "_id": "2248",
       "_score": 1.0,
       "_source": {
+        "observations_count": 5,
+        "hidden": false,
         "other_pictures": [
           {
             "urls": {
