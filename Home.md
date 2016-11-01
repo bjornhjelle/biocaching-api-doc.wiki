@@ -927,19 +927,19 @@ Removes a comment from the observation.
 
 Returns all the comments for an observation as JSON: 
 ```
-    {
-      "comments": [
-      {
-        "id": 6,
-        "text": "dette er en kommentar",
-        "created_at": "2016-05-02T09:28:07.000Z",
-        "updated_at": "2016-05-02T09:28:07.000Z",  
-        "user": {
-          "id": 1,
-          "name": "Bjørn"
-        }
-      },
-      {
+{
+  "comments": [
+   {
+     "id": 6,
+     "text": "dette er en kommentar",
+     "created_at": "2016-05-02T09:28:07.000Z",
+     "updated_at": "2016-05-02T09:28:07.000Z",  
+     "user": {
+       "id": 1,
+       "name": "Bjørn"
+     }
+   },
+   {
         "id": 9,
         "text": "denne kommentaren er oppdatert",
         "created_at": "2016-05-02T09:30:42.000Z",
