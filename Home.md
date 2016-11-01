@@ -552,7 +552,88 @@ Fisk (5)
 
 # Observations
 
-## List Observations
+## Get an observation
+Get one observation
+
+   GET /observations/<id>
+
+Observations are returned in JSON in this format:
+```
+{
+  "observation": {
+    "id": 154,
+    "observed_at": "2016-08-04T21:49:00.000+02:00",
+    "user_id": 1,
+    "comment": "",
+    "created_at": "2016-08-04T21:49:57.000+02:00",
+    "updated_at": "2016-08-04T21:49:57.000+02:00",
+    "what3words": "redefined.assets.warm",
+    "individual_count": null,
+    "sex": "",
+    "life_stage": "",
+    "country": "United Kingdom",
+    "county": "Highland",
+    "municipality": "Perth and Kinross",
+    "locality": "Alvie",
+    "geonames_id": "2657386",
+    "coordinate_uncertainty_in_meters": null,
+    "is_public": true,
+    "location_id": "http://sws.geonames.org/2657386",
+    "location": {
+      "lat": "57.148955",
+      "lon": "-3.912597"
+    },
+    "tags": [
+      "hareid",
+      "bjorn"
+    ],
+    "tags_suggest": {
+      "input": [
+        "hareid",
+        "bjorn"
+      ]
+    },
+    "verified_by": null,
+    "points": 1,
+    "comments_count": 3,
+    "taxon": {
+      "id": 699,
+      "scientific_name": "cervidae",
+      "all_common_names": {
+        "nob": [
+          "hjortefamilien"
+        ],
+        "nno": [
+          "hjortefamilien"
+        ]
+      }
+    },
+    "likes": [
+    ],
+    "other_pictures": [
+    ]
+  },
+  "users": {
+    "1": {
+      "id": "1",
+      "email": "bjorn@biocaching.com",
+      "firstname": "Bjørn",
+      "lastname": "Hjelle",
+      "displayname": "Bjørn",
+      "name": "Bjørn",
+      "picture": {
+        "thumb": "/system/pictures/pictures/000/000/143/thumb/greylag_3.JPG?1467291918",
+        "medium": "/system/pictures/pictures/000/000/143/medium/greylag_3.JPG?1467291918",
+        "original": "/system/pictures/pictures/000/000/143/original/greylag_3.JPG?1467291918"
+      }
+    }
+  }
+}
+
+```
+
+
+## List observations
 Retrieve observations
 
    GET /observations
