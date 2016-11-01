@@ -926,7 +926,7 @@ Removes a comment from the observation.
     GET /observations/<observation_id>/comments
 
 Returns all the comments for an observation as JSON: 
-
+```
     {
       "comments": [
       {
@@ -953,9 +953,24 @@ Returns all the comments for an observation as JSON:
           "name": "Bjørn"
         }
       }
-      ]
+      ],
+  "users": {
+    "1": {
+      "id": "1",
+      "email": "bjorn@biocaching.com",
+      "firstname": "Bjørn",
+      "lastname": "Hjelle",
+      "displayname": "Bjørn",
+      "name": "Bjørn",
+      "picture": {
+        "thumb": "/system/pictures/pictures/000/000/143/thumb/greylag_3.JPG?1467291918",
+        "medium": "/system/pictures/pictures/000/000/143/medium/greylag_3.JPG?1467291918",
+        "original": "/system/pictures/pictures/000/000/143/original/greylag_3.JPG?1467291918"
+      }
     }
-
+  }
+    }
+```
 ## Observation pictures
 An observation can have one primary picture and several other pictures. When an observation is created with a picture, the picture is set to be the observations primary picture. When pictures are subsequently added, they are set to be not primary. A service (described below) is available to promote a picture to become the observation's primary picture. 
 
