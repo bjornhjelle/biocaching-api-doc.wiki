@@ -45,10 +45,7 @@ POST /users
 | user[password]  | The user's password |
 | user[password_confirmation]  | The user's password repeated |
 
-
-
 # Taxa
-
 
 ## Retrieve a subset of taxa
 The Taxa services give access to the species database.
@@ -630,6 +627,7 @@ Observations are returned in JSON in the format (only one observation returned i
           "lat": "65.123",
           "lon": "14.234"
         },
+        "comments_count": 3,
         "taxon": {
           "id": 61057,
           "scientific_name": "anser anser",
