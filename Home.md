@@ -1386,7 +1386,7 @@ Services to handle terms of use.
 
 Returns the current version of the terms of use.
 
-  GET /terms
+  GET /admin/terms
  
 Returns the terms for using the API and the Biocaching services. This service returns json on this format: 
 
@@ -1403,7 +1403,7 @@ Returns the terms for using the API and the Biocaching services. This service re
 
 Returns whether or not the user has accepted the current terms of use.
 
-  GET /terms/status
+  GET /admin/terms/status
  
 This service returns json on this format if the user has accepted the terms: 
 
@@ -1422,7 +1422,7 @@ If the user has not accepted the terms, this is returned:
 
 Returns the current version of the terms of use.
 
-  GET /terms
+  GET /admin/terms
  
 Returns the terms for using the API and the Biocaching services. This service returns json on this format: 
 
@@ -1445,7 +1445,7 @@ Returns the terms for using the API and the Biocaching services. This service re
 
 Accepts the terms for the user that has logged in.
 
-  POST /terms/accept
+  POST /admin/terms/accept
  
 The service will return json to indicate that the terms was successfully accepted: 
 
