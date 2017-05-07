@@ -434,7 +434,7 @@ Search, by name, for taxa in a specific taxonomy. Taxa is returned in JSON in th
 | region | Only return taxa that are found in a specific region. For now, only region "nor" is available |
 | languages | Only return taxa that have common names in one of the specified languages (ISO 639-2), default is "eng" |
 | collection_id | only return taxa within a collection |
-| include_empty_collections | include collections even if they have no species |
+| include_empty_collections | include child-collections in the aggregations even if they have no species |
 
 When passing value "autocomplete" for the 'fields' parameter, the service will return json formatted like this (the values are: common name, common name with search term highlighted, scientific name with search term highlighted, COL taxon id, URL of the taxon thumbnail): 
 
