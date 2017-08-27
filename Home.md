@@ -1,24 +1,30 @@
 Welcome to the biocaching-api-doc wiki!
 
-#REST-API for Biocaching
+# REST-API for Biocaching
 
 This page documents the Biocaching REST-based APIs. To access Biocaching through the API you also need a username and a password. If you have that, you can invoke the API with curl on the command line: 
 
-    curl  -H 'Content-Type: application/json' -H 'Accept: application/json' \
-      -X POST "http://api.biocaching.com:82/users/sign_in" \
-      -d '{"user" : { "email" : "bjorn@biocaching.com", "password" : "<PASSWORD>"}}' \
+```bash
+curl  -H 'Content-Type: application/json' -H 'Accept: application/json' \
+-X POST "http://api.biocaching.com:82/users/sign_in" \
+-d '{"user" : { "email" : "bjorn@biocaching.com", "password" : "<PASSWORD>"}}' \
+```
 
 If successful, the command will return something like this: 
 
-    {"id":1,"email":"bjorn@biocaching.com","created_at":"2016-02-16T12:36:44.000Z",
-    "updated_at":"2016-02-17T13:22:08.320Z","authentication_token":"zCC868dPzS2Gp1y-UE1M"}
+```json
+{"id":1,"email":"bjorn@biocaching.com","created_at":"2016-02-16T12:36:44.000Z",
+"updated_at":"2016-02-17T13:22:08.320Z","authentication_token":"zCC868dPzS2Gp1y-UE1M"}
+```
 
 The token can then be used to invoke further services, for example get a taxon: 
 
-    curl  -H 'Content-Type: application/json' -H 'Accept: application/json' \
-    -H 'X-User-Email: bjorn@biocaching.com' -H 'X-User-Token: zCC868dPzS2Gp1y-UE1M' \
-    -X GET "http://api.biocaching.com:82/taxa/475?fields=all" 
+```bash
+curl  -H 'Content-Type: application/json' -H 'Accept: application/json' \
+-H 'X-User-Email: bjorn@biocaching.com' -H 'X-User-Token: zCC868dPzS2Gp1y-UE1M' \
+-X GET "http://api.biocaching.com:82/taxa/475?fields=all" 
 
+```
 Also see the example programs provided.
 All requests must use Content-Type application/json and must accept a response in the same content type. 
 
@@ -26,7 +32,7 @@ All requests must use Content-Type application/json and must accept a response i
 
 ## User sign in
 
-POST /users/sign_in
+`POST /users/sign_in`
 
 ### Parameters
 | Parameter  | Description |
@@ -36,7 +42,7 @@ POST /users/sign_in
 
 ## User sign up (Should not use this one yet)
 
-POST /users
+`POST /users`
 
 ### Parameters
 | Parameter  | Description |
@@ -50,7 +56,7 @@ POST /users
 ## Retrieve a subset of taxa
 The Taxa services give access to the species database.
 
-    GET /taxa
+`GET /taxa`
 
 Retrieves taxa in json format.
 
@@ -72,23 +78,23 @@ Called with no extra parameters, this service returns the taxa with rank "kingdo
 
 Get taxa without parents (the kingdoms):
 
-    GET /taxa
+`GET /taxa`
 
 Get all 35 taxa in the animal kingdom:
 
-    GET /taxa?parent_id=1&size=40
+`GET /taxa?parent_id=1&size=40`
 
 Get all taxa in the chordata phylum:
 
-    GET /taxa?parent_id=11&size=40
+`GET /taxa?parent_id=11&size=40`
 
 ## Retrieve a single taxon
 
-    GET /taxa/<taxa_id>
+`GET /taxa/<taxa_id>`
 
 Retrieves one specific taxa as JSON on this format: 
 
-```
+```json
 {
   "total": 1,
   "max_score": 1.0,
@@ -244,11 +250,11 @@ Retrieves one specific taxa as JSON on this format:
 ## Search for taxa
 Search for taxa
 
-    GET /taxa/search?term=<search_term>
+`GET /taxa/search?term=<search_term>`
 
 Search, by name, for taxa in a specific taxonomy. Taxa is returned in JSON in this format (only one hit in this example): 
 
-```
+```json
 {
   "total": 1,
   "max_score": 0.8272788,
@@ -438,6 +444,7 @@ Search, by name, for taxa in a specific taxonomy. Taxa is returned in JSON in th
 
 When passing value "autocomplete" for the 'fields' parameter, the service will return json formatted like this (the values are: common name, common name with search term highlighted, scientific name with search term highlighted, COL taxon id, URL of the taxon thumbnail): 
 
+```js
     [
       [
         "niland",
@@ -454,25 +461,27 @@ When passing value "autocomplete" for the 'fields' parameter, the service will r
         "/system/taxon_pictures/pictures/000/000/230/thumb/5582216076_dd478bf06f_o.jpg?1459494081"
       ]
     ]
+```
 
 ### Examples
 
 Get the 5 first species in the mammalia class (mammals):
 
-    GET /taxa/search?below_rank=class&below_rank_value=mammalia&size=5
+`GET /taxa/search?below_rank=class&below_rank_value=mammalia&size=5`
 
 Get the 5 next species in the mammalia class (mammals):
 
-    GET /taxa/search?below_rank=class&below_rank_value=mammalia&size=5&from=5
+`GET /taxa/search?below_rank=class&below_rank_value=mammalia&size=5&from=5`
 
 Search for birds named something with "meis" in Norwegian bokmål or nynorsk, return at most 10 results:
 
-    GET /taxa/search?below_rank=class&below_rank_value=aves&size=10&term=meis&languages=nob,nno
+`GET /taxa/search?below_rank=class&below_rank_value=aves&size=10&term=meis&languages=nob,nno`
 
 ### Collection-information in search results
+
 When fields is not "autocomplete" the taxa search service returns json on this format (size-parameter is set to 0 in the example): 
 
-<pre><code>
+```json
 {
   "total": 7,
   "max_score": 0.0,
@@ -542,8 +551,8 @@ When fields is not "autocomplete" the taxa search service returns json on this f
     ]
   }
 }
+```
 
-</code></pre>
 In the aggregation object, the ids refers to the ids of the children of the current collection. This can then be used to present after searching: 
 Pattedyr (1)
 Fugler (1)
@@ -554,12 +563,14 @@ Fisk (5)
 # Observations
 
 ## Get an observation
-Get one observation
 
-   GET /observations/<id>
+Get one observation:
+
+`GET /observations/<id>`
 
 Observations are returned in JSON in this format:
-```
+
+```json
 {
   "observation": {
     "id": 154,
@@ -637,7 +648,7 @@ Observations are returned in JSON in this format:
 ## List observations
 Retrieve observations
 
-   GET /observations
+`GET /observations`
 
 Get a listing of observations
 
@@ -670,11 +681,11 @@ Note: top_left and bottom_right will not be used if latitude, longitude and dist
 
 Get all observations with 20km from a location:
     
-    GET /observations?latitude=61&longitude=12.4&distance=20km
+`GET /observations?latitude=61&longitude=12.4&distance=20km`
 
 Observations are returned in JSON in the format (only one observation returned in this example). Note the last item, "users", which can be used to look up information about the users mentioned by user_id in the observations returned.
 
-```
+```json
 {
   "total": 1,
   "max_score": null,
@@ -781,7 +792,7 @@ Observations are returned in JSON in the format (only one observation returned i
 
 ## Create an observation
 
-    POST /observations
+`POST /observations`
   
 Creates an observation with date/time, location, a taxon and a picture. 
 
@@ -812,7 +823,7 @@ See example programs for details (create_observation.rb)
 
 ## Update an observation
 
-    PUT /observations/<observation_id>
+`PUT /observations/<observation_id>`
   
 Updates an observation. The parameters are the same as the create service.
 ### Parameters
@@ -838,42 +849,44 @@ Updates an observation. The parameters are the same as the create service.
 
 ## Delete an observation
 
-    DELETE /observations/<observation_id>
+`DELETE /observations/<observation_id>`
 
 ## Set an observation's status to draft
 The user must own the observation to do this. Observations with status draft are only available to the user herself.
 
-    POST /observations/<observation_id>/draft
+`POST /observations/<observation_id>/draft`
 
 ## Set an observation's status to public
 The user must own the observation to do this. Observations with status public are visible to all users.
 
-    POST /observations/<observation_id>/public
+`POST /observations/<observation_id>/public`
 
 ## Verify an observation
 Verify that an observation specifies the correct species. For now only admin users can verify observations. This will add an element, "verified_by" to the observation that includes the user_id of the user who verified, and the exact time when it was done.
 
-    POST /observations/<observation_id>/verify
+`POST /observations/<observation_id>/verify`
 
 ## Like an observation
+
 To add a like for the logged on user to an observation: 
 
-    POST /observations/<observation_id>/like
+`POST /observations/<observation_id>/like`
 
 Adds a like for the logged on user to the observation.
 
 ## Unlike an observation
 
-    POST /observations/<observation_id>/unlike
+`POST /observations/<observation_id>/unlike`
 
 Removes a like for the logged on user from the observation.
 
 ## Get an observation's likes
 
-    GET /observations/<observation_id>/likes
+`GET /observations/<observation_id>/likes`
 
 Returns all the likes for an observation as JSON with a two-dimensional array. For each like, the user's id and name is included. If a user has a display name, it is used, otherwise the user's email is included instead: 
 
+```json
     {
       "likes": [
         {
@@ -892,6 +905,7 @@ Returns all the likes for an observation as JSON with a two-dimensional array. F
         }
       ] 
     }
+```
 
 ## Comment on an observation
 Observations can be commented:
@@ -905,9 +919,10 @@ Observations can be commented:
 | text  | The comment text |
 
 ## Update a comment
+
 Observations can be updated by the user who created the comment, or by a user that has been granted the admin role:
 
-    PUT /observations/<observation_id>/comments/<comments_id>
+`PUT /observations/<observation_id>/comments/<comments_id>`
 
 ### Parameters
 
@@ -918,16 +933,17 @@ Observations can be updated by the user who created the comment, or by a user th
 
 ## Remove a comment from an observation
 
-    DELETE /observations/<observation_id>/comments/<comment_id>
+`DELETE /observations/<observation_id>/comments/<comment_id>`
 
 Removes a comment from the observation.
 
 ## Get an observation's comments
 
-    GET /observations/<observation_id>/comments
+`GET /observations/<observation_id>/comments`
 
 Returns all the comments for an observation as JSON: 
-```
+
+```json
 {
   "comments": [
    {
@@ -972,12 +988,14 @@ Returns all the comments for an observation as JSON:
   }
     }
 ```
+
 ## Observation pictures
+
 An observation can have one primary picture and several other pictures. When an observation is created with a picture, the picture is set to be the observations primary picture. When pictures are subsequently added, they are set to be not primary. A service (described below) is available to promote a picture to become the observation's primary picture. 
 
 ## Add a picture to an observation
 
-    POST /observations/<observation_id>/pictures
+`POST /observations/<observation_id>/pictures`
 
 ### Parameters
 
@@ -990,7 +1008,7 @@ An observation can have one primary picture and several other pictures. When an 
 
 ## Delete a picture from an observation
 
-    DELETE /observations/<observation_id>/pictures/<picture_id>
+`DELETE /observations/<observation_id>/pictures/<picture_id>`
 
 ### Parameters
 
@@ -998,7 +1016,7 @@ No parameters.
 
 ## Promote a picture to be the observation's primary picture
 
-    PATCH /observations/<observation_id>/pictures/<picture_id>/primary
+`PATCH /observations/<observation_id>/pictures/<picture_id>/primary`
 
 If the observation already has a primary picture, that picture will be set to not-primary.
 
@@ -1008,7 +1026,7 @@ No parameters.
 
 ## Like an observation's  picture
 
-    POST /observations/<observation_id>/pictures/<picture_id>/like
+`POST /observations/<observation_id>/pictures/<picture_id>/like`
 
 ### Parameters
 
@@ -1016,16 +1034,17 @@ No parameters.
 
 ## Unlike an observation's picture
 
-    POST /observations/<observation_id>/pictures/<picture_id>/unlike
+`POST /observations/<observation_id>/pictures/<picture_id>/unlike`
 
 ### Parameters
 
 No parameters.
 
 ## Calculate the total points for a user
+
 This service calculates the total points for the logged in user, or for another user if user_id is passed as a parameter. Note that also the Show user-service returns a user's points. Only public observations are awarded with points, and characteristics like having identified the species, having added a picture, likes, etc. count in the calculation of points.
 
-    GET /observations/points
+`GET /observations/points`
 
 ### Optional Parameters
 
@@ -1036,7 +1055,7 @@ This service calculates the total points for the logged in user, or for another 
 ## Calculate a scoreboard
 This service calculates the total points for a number of users and returns a list ordered by the score.
 
-    GET /observations/scoreboard
+`GET /observations/scoreboard`
 
 ### Optional Parameters
 
@@ -1045,6 +1064,7 @@ This service calculates the total points for a number of users and returns a lis
 | count | The number of users to produce a scoreboard for. Default is 10 |
 
 Returns JSON on this format (with count = 3): 
+
 ```
 {"points"=>
   {"group_by_user"=>
@@ -1084,12 +1104,14 @@ Returns JSON on this format (with count = 3):
 # Users
 
 ## Show a user
+
 Show information for a user. 
 
-    GET /users/<id>
+`GET /users/<id>`
 
 Returns JSON on this format: 
-```
+
+```json
 {
   "user": {
     "id": 1,
@@ -1110,9 +1132,10 @@ Returns JSON on this format:
 ```
 
 ## Users suggest
+
 The Users suggest service supports efficient search for users. Can be used to provide autocomplete functionality when searching for users.
 
-    GET /users/suggest
+`GET /users/suggest`
 
 ### Parameters
 
@@ -1121,7 +1144,8 @@ The Users suggest service supports efficient search for users. Can be used to pr
 | text | the text to use to search for users |
 
 The service will returns JSON with the user's displayname (or email if displayname is not set) and id: 
-```
+
+```js
 [["bjornhjelle@yahoo.com", 4], ["Bjørn", 1]]
 ```    
 
@@ -1137,7 +1161,8 @@ The search service searches for the user by searching the displayname, firstname
 | term | the text to use to search for users |
 
 The service will returns JSON in this format (with search term "bj"): 
-```
+
+```js
 [
   {
     "_index": "users",
@@ -1186,22 +1211,26 @@ The service will returns JSON in this format (with search term "bj"):
 ```    
 
 ## Follow a user
+
 Use this service to follow another user. <id> is the id of the user that the logged in user will follow:
 
-    POST /users/<id>/follow
+`POST /users/<id>/follow`
 
 ## Unfollow a user
+
 Use this service to stop following a user. <id> is the id of the user that the logged in user will stop follow:
 
-    POST /users/<id>/unfollow
+`POST /users/<id>/unfollow`
 
 ## Following
+
 Use this service to list the users that a user is following:
 
-    GET /users/<id>/following
+`GET /users/<id>/following`
 
 Will return a JSON-array (with only one element in this example) :
-```
+
+```js
 [
   {
     "id": 4,
@@ -1214,12 +1243,14 @@ Will return a JSON-array (with only one element in this example) :
 ```
 
 ## Followers
+
 Use this service to list the users that follows a user:
  
-    GET /users/<id>/followers
+`GET /users/<id>/followers`
 
 Will return a JSON-array (with only one element in this example):
-```
+
+```js
 [
   {
     "id": 1,
@@ -1232,9 +1263,10 @@ Will return a JSON-array (with only one element in this example):
 ```
 
 ## Change the user's profile picture
+
 Use this service to add a profile picture to the logged in user.
 
-    POST /user/picture
+`POST /user/picture`
 
 ### Parameters
 
@@ -1248,9 +1280,10 @@ Use this service to add a profile picture to the logged in user.
 # Tags
 
 ## Tags suggest
+
 The tags suggest service supports efficient search for used tags, so that you can present users with tags used by others:
 
-    GET /tags/suggest
+`GET /tags/suggest`
 
 ### Parameters
 
@@ -1259,10 +1292,10 @@ The tags suggest service supports efficient search for used tags, so that you ca
 | text | the text to use to search for tags |
 
 The service will return JSON on this format (an array of strings beginning with the search term): 
-```
+
+```js
 ["bioblitzmai2015", "bjorn"]
 ```    
-
 
 # Collections
 
@@ -1270,7 +1303,7 @@ Collections are like views on the taxonomy that can be created for different pur
 
 ## List collections
 
-  GET /collections
+`GET /collections`
  
 Returns available collections.
 
@@ -1289,14 +1322,13 @@ Services to get and set settings for the user.
 
 In the settings you can set parameters that limit the data returned from the other services. However, if set as a parameter when calling a service, that parameter will override the value in the settings. 
 
-  GET /settings
+`GET /settings`
  
 Returns the user's settings.
 
-
 ## Update settings
 
-  PUT /settings
+`PUT /settings`
 
 | Parameter | Description |
 | ------------- | ------------- |
@@ -1314,10 +1346,11 @@ Services to get names and slugs (unique codes) of languages.
 
 ## List languages 
 
-  GET /languages
+`GET /languages`
  
 Returns the languages that are in use in Biocaching, as JSON in this format: 
-```
+
+```js
 [
   {
     "id": 1,
@@ -1340,8 +1373,8 @@ Returns the languages that are in use in Biocaching, as JSON in this format:
     "name": "Tsjekkisk"
   }
 ]
-
-```    
+```
+    
 ### Optional parameters
 
 | Parameter  | Description |
@@ -1354,10 +1387,11 @@ Services to get names and slugs (unique codes) of regions.
 
 ## List regions 
 
-  GET /regions
+`GET /regions`
  
 Returns the regions that are in use in Biocaching, as JSON in this format: 
-```
+
+```js
 [
   {
     "id": 1,
@@ -1370,8 +1404,7 @@ Returns the regions that are in use in Biocaching, as JSON in this format:
     "name": "Tsjekkia"
   }
 ]
-```    
-
+```
 
 ### Optional parameters
 
@@ -1387,10 +1420,11 @@ Services to handle terms of use.
 
 Returns the current version of the terms of use.
 
-  GET /admin/terms
+`GET /admin/terms`
  
 Returns the terms for using the API and the Biocaching services. This service returns json on this format: 
 
+```json
     {
       "terms": [
         "term nr 1",
@@ -1399,34 +1433,39 @@ Returns the terms for using the API and the Biocaching services. This service re
       ],
       "updated_at": "2016-04-13 10:57:00"
     }
+```
 
 ## Term status for the user
 
 Returns whether or not the user has accepted the current terms of use.
 
-  GET /admin/terms/status
+`GET /admin/terms/status`
  
 This service returns json on this format if the user has accepted the terms: 
 
-    {
-      "status": "accepted"
-    }
+```json
+{
+  "status": "accepted"
+}
+```
 
 If the user has not accepted the terms, this is returned:
 
-    {
-      "status": "not accepted"
-    }
-
+```json
+{
+  "status": "not accepted"
+}
+```
 
 ## Show terms
 
 Returns the current version of the terms of use.
 
-  GET /admin/terms
+`GET /admin/terms`
  
 Returns the terms for using the API and the Biocaching services. This service returns json on this format: 
 
+```json
     {
       "terms": [
         "term nr 1",
@@ -1435,6 +1474,7 @@ Returns the terms for using the API and the Biocaching services. This service re
       ],
       "updated_at": "2016-04-13 10:57:00"
     }
+```
 
 ### Optional parameters
 
@@ -1446,10 +1486,12 @@ Returns the terms for using the API and the Biocaching services. This service re
 
 Accepts the terms for the user that has logged in.
 
-  POST /admin/terms/accept
+`POST /admin/terms/accept`
  
 The service will return json to indicate that the terms was successfully accepted: 
 
+```json
     {
       "status": "accepted"
     }
+```
